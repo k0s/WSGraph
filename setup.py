@@ -5,7 +5,7 @@ setup packaging script for WSGraph
 import os
 
 version = "0.0"
-dependencies = ['MakeItSo', 'webob']
+dependencies = ['webob']
 
 # allow use of setuptools/distribute or distutils
 kw = {}
@@ -13,8 +13,6 @@ try:
     from setuptools import setup
     kw['entry_points'] = """
       [console_scripts]
-      WSGraph = WSGraph.main:main
-      WSGraph-template = WSGraph.template:main
 """
     kw['install_requires'] = dependencies
 except ImportError:
@@ -36,7 +34,7 @@ setup(name='WSGraph',
       author='Jeff Hammel',
       author_email='jhammel@mozilla.com',
       url='http://k0s.org/hg/WSGraph',
-      license='',
+      license='MPL',
       packages=['wsgraph'],
       include_package_data=True,
       zip_safe=False,
