@@ -2,12 +2,6 @@
 
 """
 web handler for WSGraph
-
-Formatters are keyed off of:
-- (TODO)
-
-formatters = {0: {
-}
 """
 
 import json
@@ -46,7 +40,19 @@ class Dispatcher(object):
     # HTTP methods
 
     def GET(self, request):
-        """respond to a GET request"""
+        """
+        respond to a GET request
+
+        Formatters are keyed off of
+
+        formatters = {0: {
+        }
+
+        API:
+
+        ?format=<format>
+
+        """
 
         segments = self.path_segments(request)
 
@@ -56,8 +62,15 @@ class Dispatcher(object):
                         body="WSGraph")
 
     def POST(self, request):
-        """respond to a POST request"""
-        raise NotImplementedError
+        """
+        respond to a POST request
+
+        API:
+
+        ?update :
+        """
+
+        return exc.HTTPSeeOther('/') # TODO: /path/to/self
 
     def HEAD(self, request):
         """respond to a HEAD request"""
