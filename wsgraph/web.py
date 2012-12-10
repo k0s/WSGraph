@@ -7,6 +7,10 @@ web handler for WSGraph
 import json
 from webob import Request, Response, exc
 
+GRAPH = 0
+NODE = 1
+EDGE = 2
+
 def JSONFormatter(**kwargs):
     return json.dumps(kwargs, sort_keys=True)
 
@@ -55,6 +59,10 @@ class Dispatcher(object):
         formatters = {0: {
         }
 
+        A graph formatter takes the following arguments:
+
+          def sample_graph_formatter(graph, request):
+
         API:
 
         ?format=<format>
@@ -62,6 +70,8 @@ class Dispatcher(object):
         """
 
         segments = self.path_segments(request)
+        if len(segments) not in (0,1,2):
+            return exc.HTTPNotFound()
 
         # formatter
         formatter = self.formatters[len(segments)]
@@ -77,14 +87,14 @@ class Dispatcher(object):
         ?update :
         """
 
-        return exc.HTTPSeeOther('/') # TODO: /path/to/self
+        return exc.HTTPSeeOther(location='/') # TODO: /path/to/self
 
     def HEAD(self, request):
         """respond to a HEAD request"""
         raise NotImplementedError
 
     def OPTIONS(self, request):
-        raise NotImplementedError
+        return Response() # TODO: Allow=', '.join(self.methods); Content-Length=0
 
 if __name__ == '__main__':
 
