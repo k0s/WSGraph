@@ -13,9 +13,9 @@ NODE = 1
 EDGE = 2
 
 # XXX stubbing hacks
-def JSONFormatter(**kwargs):
-    return json.dumps(kwargs, sort_keys=True)
-def JSONGraphFormatter(graph):
+def JSONFormatter(node, graph, request):
+    return json.dumps(graph.node(node), sort_keys=True)
+def JSONGraphFormatter(graph, request):
     return json.dumps({'nodes': graph.nodes(),
                        'edges': graph.edges()},
                       sort_keys=True)
@@ -78,7 +78,15 @@ class Dispatcher(object):
 
         A graph formatter takes the following arguments:
 
-          def sample_graph_formatter(graph, request):
+            def sample_graph_formatter(graph, request):
+
+        A node formatter takes the following arguments:
+
+            def sample_node_formatter(node, graph, request):
+
+        An edge formatter takes the following arguments:
+
+            def sample_edge_formatter(edge, graph, request):
 
         API:
 
