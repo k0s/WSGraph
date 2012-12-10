@@ -13,6 +13,16 @@ NODE = 1
 EDGE = 2
 
 # XXX stubbing hacks
+class JSONformatter(object):
+    def __init__(self, sort_keys=True):
+        self.sort_keys = sort_keys
+
+    def format(self, _object):
+        return json.dumps(graph.node(node), sort_keys=self.sort_keys)
+
+    def node(self, node, graph, request):
+        return Response(body=self.format(graph.node(node)))
+
 def JSONFormatter(node, graph, request):
     return json.dumps(graph.node(node), sort_keys=True)
 def JSONGraphFormatter(graph, request):
@@ -94,9 +104,13 @@ class Dispatcher(object):
 
         """
 
+        # get resource requestor
         segments = self.path_segments(request.path_info)
         if len(segments) not in (0,1,2):
             return exc.HTTPNotFound()
+
+
+        # is resource in the graph? [TODO]
 
         # formatter
         formatter = self.formatters[len(segments)]
