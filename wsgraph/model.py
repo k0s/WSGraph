@@ -1,4 +1,5 @@
 from abc import abstractmethod
+from copy import deepcopy
 from utils import iterable
 
 class GraphModel(object):
@@ -50,9 +51,10 @@ class MemoryCache(GraphModel):
     def node(self, name, **values):
         if values:
             # setter
-            self._nodes[name] = values
+            self._nodes[name] = deepcopy(values)
         else:
             # getter
+            # TODO: deepcopy
             return self._nodes.get(name, None)
 
     def nodes(self):
@@ -61,9 +63,10 @@ class MemoryCache(GraphModel):
     def edge(self, node1, node2, **values):
         if values:
             # setter
-            self._edges[(node1, node2)] = values
+            self._edges[(node1, node2)] = deepcopy(values)
         else:
             # getter
+            # TODO: deepcopy
             return self._edges.get((node1, node2), None)
 
     def edges(self):
