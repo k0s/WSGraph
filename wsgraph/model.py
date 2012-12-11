@@ -30,6 +30,23 @@ class GraphModel(object):
     def edges(self):
         """returns a list of all edges"""
 
+    def __call__(self):
+        """
+        returns JSGN format of graph:
+        {'nodes': {'node1': {},
+                   'node2': {}, ...},
+         'edges': {'node1': {'node2': {},
+                             'node3': {}, ...},
+                   'node2': {'node1': {}, ...}}
+        }
+        """
+        retval = {'nodes': {}, 'edges': {}}
+        for node in self.nodes():
+            retval['nodes'][node] = self.node(node)
+        for node1, node2 in self.edges():
+            retval['edges'].setdefault(node1, {})[node2] = self.edge(node1, node2)
+        return retval
+
     def __getitem__(self, key):
         """
         if key is a basestring, return the node of that name;

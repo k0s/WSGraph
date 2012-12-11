@@ -34,7 +34,7 @@ class JSONformatter(object):
 
     def graph(self, request, graph):
         return Response(content_type=self.content_type,
-                        body='hello? is it me you\'re looking for?')
+                        body = self.format(graph()))
 
 
 class Dispatcher(object):
@@ -75,6 +75,13 @@ class Dispatcher(object):
         if segments == ['']:
             segments = []
         return segments
+
+
+    def formatter(self, rank, request):
+        """returns the formatter for a request"""
+        formatters = self.formatters[rank]
+        format = request.GET.get('format')
+        return formatters.get(format, formatters[None])
 
     # HTTP methods
 
@@ -117,10 +124,8 @@ class Dispatcher(object):
                 return exc.HTTPNotFound()
 
         # formatter
-        formatter = self.formatters[len(segments)]
+        formatter = self.formatter(rank, request)
         return formatter(request, self.graph, *segments)
-        return Response(content_type='text/plain',
-                        body=content)
 
     def POST(self, request):
         """
@@ -130,6 +135,10 @@ class Dispatcher(object):
 
         ?update :
         """
+
+        # check authorization
+        if self.require_auth:
+            raise NotImplementedError
 
         return exc.HTTPSeeOther(location='/') # TODO: /path/to/self
 
