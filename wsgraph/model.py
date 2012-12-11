@@ -12,6 +12,9 @@ class GraphModel(object):
         When setting a node, a value of `None` will pop the value from
         the nodal values
         """
+        # TODO: values should not be **kwargs as you could conceivably want
+        # to set a node or edge to an empty dict
+        # Instead, should be (self, name, values=None)
 
     @abstractmethod
     def nodes(self):
