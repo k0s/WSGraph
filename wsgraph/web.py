@@ -53,7 +53,7 @@ class Dispatcher(object):
         self.formatters = {GRAPH: graph_formatters,
                            NODE: node_formatters,
                            EDGE: edge_formatters}
-        for key, value in formatters.items():
+        for key, value in self.formatters.items():
             # ensure default formatter
             assert None in value
 
