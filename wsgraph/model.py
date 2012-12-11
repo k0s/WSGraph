@@ -1,6 +1,6 @@
 from abc import abstractmethod
 from copy import deepcopy
-from utils import iterable
+from utils import isiterable
 
 class GraphModel(object):
 
@@ -36,7 +36,7 @@ class GraphModel(object):
         if key is a 2-tuple/list, return the edge of that name
         """
 
-        if isinstance(key, basestring) or (not iterable(key)):
+        if isinstance(key, basestring) or (not isiterable(key)):
             return self.node(key)
         else:
             return self.edge(*key)
@@ -47,12 +47,14 @@ class GraphModel(object):
         if key is a 2-tuple/list, returns if the edge is in the graph
         """
         # XXX not necessarily the best implementation!
-        if isinstance(key, basestring) or (not iterable(key)):
+        if isinstance(key, basestring) or (not isiterable(key)):
             return key in self.nodes()
         else:
             return tuple(key) in self.edges()
 
+
 class MemoryCache(GraphModel):
+    """volatile in-memory representation of a graph"""
 
     def __init__(self):
         self._edges = {}
