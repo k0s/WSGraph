@@ -20,8 +20,9 @@ class JSONformatter(object):
         self.content_type = content_type
         self.sort_keys = sort_keys
 
-    def format(self, _object):
-        return json.dumps(graph.node(node), sort_keys=self.sort_keys)
+    def format(self, instance):
+        """front-end to json.dumps"""
+        return json.dumps(instance, sort_keys=self.sort_keys)
 
     def node(self, node, graph, request):
         return Response(content_type=self.content_type,
