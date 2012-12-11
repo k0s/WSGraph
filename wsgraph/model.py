@@ -6,19 +6,26 @@ class GraphModel(object):
 
     @abstractmethod
     def node(self, name, **values):
-        """get or set a node"""
+        """
+        get or set a node
+
+        When setting a node, a value of `None` will pop the value from
+        the nodal values
+        """
 
     @abstractmethod
     def nodes(self):
         """returns a list of all nodes"""
 
     @abstractmethod
-    def edges(self):
-        """returns a list of all edges"""
+    def edge(self, node1, node2, **values):
+        """
+        get or set edge from node1 to node2
+        """
 
     @abstractmethod
-    def edge(self, node1, node2, **values):
-        """returns edge from node1 to node2"""
+    def edges(self):
+        """returns a list of all edges"""
 
     def __getitem__(self, key):
         """
