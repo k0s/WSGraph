@@ -41,4 +41,3 @@ setup(name='WSGraph',
       zip_safe=False,
       **kw
       )
-
