@@ -5,6 +5,7 @@ web handler for WSGraph
 """
 
 import json
+import sys
 from webob import Request, Response, exc
 
 # rank constants
@@ -106,11 +107,15 @@ class Dispatcher(object):
 
         # get resource requestor
         segments = self.path_segments(request.path_info)
-        if len(segments) not in (0,1,2):
+        rank = len(segments)
+        if rank not in (0,1,2):
             return exc.HTTPNotFound()
 
 
         # is resource in the graph? [TODO]
+        if (rank == EDGE) or (rank == NODE):
+            if tuple(segments) not in self.graph:
+                retun exc.HTTPNotFound()
 
         # formatter
         formatter = self.formatters[len(segments)]
@@ -135,9 +140,9 @@ class Dispatcher(object):
     def OPTIONS(self, request):
         return Response() # TODO: Allow=', '.join(self.methods); Content-Length=0
 
-if __name__ == '__main__':
 
-    ### example web server
+def main(args=sys.argv[1:]):
+    """example web server"""
 
     # imports
     from wsgiref import simple_server
@@ -159,3 +164,5 @@ if __name__ == '__main__':
     print 'http://localhost:%s/' % options.port
     server.serve_forever()
 
+if __name__ == '__main__':
+    main()

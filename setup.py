@@ -13,6 +13,7 @@ try:
     from setuptools import setup
     kw['entry_points'] = """
       [console_scripts]
+      wsgraph = wsgraph.web:main
 """
     kw['install_requires'] = dependencies
 except ImportError:
