@@ -116,7 +116,7 @@ class Dispatcher(object):
         # is resource in the graph? [TODO]
         if (rank == EDGE) or (rank == NODE):
             if tuple(segments) not in self.graph:
-                retun exc.HTTPNotFound()
+                return exc.HTTPNotFound()
 
         # formatter
         formatter = self.formatters[len(segments)]
