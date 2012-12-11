@@ -24,17 +24,18 @@ class JSONformatter(object):
         """front-end to json.dumps"""
         return json.dumps(instance, sort_keys=self.sort_keys)
 
-    def node(self, node, graph, request):
+    def node(self, request, graph, node):
         return Response(content_type=self.content_type,
                         body=self.format(graph.node(node)))
 
-    def edge(self, node1, node2, graph, request):
+    def edge(self, request, graph, node1, node2):
         return Response(content_type=self.content_type,
-                        body=self.format(graph.edge(node)))
+                        body=self.format(graph.edge(node1, node2)))
 
-    def graph(self, graph, request):
+    def graph(self, request, graph):
         return Response(content_type=self.content_type,
                         body='hello? is it me you\'re looking for?')
+
 
 class Dispatcher(object):
 
@@ -124,7 +125,7 @@ class Dispatcher(object):
 
         # formatter
         formatter = self.formatters[len(segments)]
-        return formatter(*segments, self.graph, request)
+        return formatter(request, self.graph, *segments)
         return Response(content_type='text/plain',
                         body=content)
 
