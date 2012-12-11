@@ -1,4 +1,5 @@
 from abc import abstractmethod
+from utils import iterable
 
 class GraphModel(object):
 
@@ -24,6 +25,21 @@ class GraphModel(object):
         if key is a 2-tuple/list, return the edge of that name
         """
 
+        if isinstance(key, basestring) or (not iterable(key)):
+            return self.node(key)
+        else:
+            return self.edge(*key)
+
+    def __contains__(self, key):
+        """
+        if key is ..., returns if that node is in the graph
+        if key is a 2-tuple/list, returns if the edge is in the graph
+        """
+        # XXX not necessarily the best implementation!
+        if isinstance(key, basestring) or (not iterable(key)):
+            return key in self.nodes()
+        else:
+            return tuple(key) in self.edges()
 
 class MemoryCache(GraphModel):
 
