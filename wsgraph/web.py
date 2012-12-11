@@ -24,12 +24,8 @@ class JSONformatter(object):
     def node(self, node, graph, request):
         return Response(body=self.format(graph.node(node)))
 
-def JSONFormatter(node, graph, request):
-    return json.dumps(graph.node(node), sort_keys=True)
-def JSONGraphFormatter(graph, request):
-    return json.dumps({'nodes': graph.nodes(),
-                       'edges': graph.edges()},
-                      sort_keys=True)
+    def edge(self, node1, node2, graph, request):
+        return Response(body=self.format(graph.edge(node)))
 
 class Dispatcher(object):
 
@@ -112,8 +108,7 @@ class Dispatcher(object):
         if rank not in (0,1,2):
             return exc.HTTPNotFound()
 
-
-        # is resource in the graph? [TODO]
+        # is resource in the graph?
         if (rank == EDGE) or (rank == NODE):
             if tuple(segments) not in self.graph:
                 return exc.HTTPNotFound()
