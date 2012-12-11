@@ -54,6 +54,7 @@ class Dispatcher(object):
         for key, value in self.formatters.items():
             # ensure default formatter
             assert None in value
+            # ensure all formatters are callable
 
         self.methods = dict([(i, getattr(self, i))
                              for i in dir(self)
