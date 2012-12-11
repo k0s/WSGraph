@@ -13,19 +13,27 @@ GRAPH = 0
 NODE = 1
 EDGE = 2
 
-# XXX stubbing hacks
+# XXX stubbing hack
 class JSONformatter(object):
-    def __init__(self, sort_keys=True):
+
+    def __init__(self, content_type='application/json', sort_keys=True):
+        self.content_type = content_type
         self.sort_keys = sort_keys
 
     def format(self, _object):
         return json.dumps(graph.node(node), sort_keys=self.sort_keys)
 
     def node(self, node, graph, request):
-        return Response(body=self.format(graph.node(node)))
+        return Response(content_type=self.content_type,
+                        body=self.format(graph.node(node)))
 
     def edge(self, node1, node2, graph, request):
-        return Response(body=self.format(graph.edge(node)))
+        return Response(content_type=self.content_type,
+                        body=self.format(graph.edge(node)))
+
+    def graph(self, graph, request):
+        return Response(content_type=self.content_type,
+                        body='hello? is it me you\'re looking for?')
 
 class Dispatcher(object):
 
@@ -115,8 +123,9 @@ class Dispatcher(object):
 
         # formatter
         formatter = self.formatters[len(segments)]
+        return formatter(*segments, self.graph, request)
         return Response(content_type='text/plain',
-                        body="WSGraph")
+                        body=content)
 
     def POST(self, request):
         """
@@ -153,6 +162,9 @@ def main(args=sys.argv[1:]):
 
     # example model
     graph = MemoryCache()
+
+    # example formatter(s)
+    # TODO
 
     # WSGI app
     app = Dispatcher(graph=graph)
