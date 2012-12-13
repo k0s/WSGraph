@@ -1,8 +1,16 @@
+
+import sys
 from abc import abstractmethod
 from copy import deepcopy
 from utils import isiterable
 
 class Graph(object):
+    """
+    abstract base class for WSGraph model of a graph
+
+    WSGraph is interacted with by implementing
+    wsgraph.model.Graph object for a desired interface
+    """
 
     @abstractmethod
     def node(self, name, **values):
@@ -109,4 +117,4 @@ class FileCache(MemoryCache):
         raise NotImplementedError
 
 # TODO: CLI entry point to convert from one model to another
-# def main()
+# def main(args=sys.argv[1:]):
