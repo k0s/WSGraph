@@ -1,11 +1,7 @@
 Test WSGraph
-================
+============
 
 The obligatory imports:
 
-    >>> import wsgraph
-
-Run some tests.  This test will fail, please fix it:
-
-    >>> assert True == False
+    >>> import wsgraph.model import MemoryCache
 
