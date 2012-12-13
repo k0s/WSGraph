@@ -2,7 +2,7 @@ from abc import abstractmethod
 from copy import deepcopy
 from utils import isiterable
 
-class GraphModel(object):
+class Graph(object):
 
     @abstractmethod
     def node(self, name, **values):
@@ -70,7 +70,7 @@ class GraphModel(object):
             return tuple(key) in self.edges()
 
 
-class MemoryCache(GraphModel):
+class MemoryCache(Graph):
     """volatile in-memory representation of a graph"""
 
     def __init__(self):
@@ -100,3 +100,13 @@ class MemoryCache(GraphModel):
 
     def edges(self):
         return self._edges.keys()
+
+class FileCache(MemoryCache):
+    """on-disk JSON file cache"""
+
+    def __init__(self, filename):
+        self.filename = filename
+        raise NotImplementedError
+
+# TODO: CLI entry point to convert from one model to another
+# def main()

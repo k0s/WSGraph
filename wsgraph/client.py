@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-
+from .model import Graph
 
 class WSGraphClient():
     """REST client for WSGraph"""
