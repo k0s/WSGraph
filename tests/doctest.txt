@@ -5,3 +5,35 @@ The obligatory imports:
 
     >>> from wsgraph.model import MemoryCache
 
+Make a graph:
+
+    >>> graph = MemoryCache()
+
+The graph starts off empty:
+
+    >>> graph() == {'nodes': {}, 'edges': {}}
+    True
+    >>> graph.nodes()
+    []
+    >>> graph.edges()
+    []
+    >>> graph.node('A') is None
+    True
+    >>> graph['A'] is None
+    True
+    >>> graph.edge('A', 'B') is None
+    True
+    >>> graph[('A', 'B')] is None
+    True
+    >>> 'A' in graph
+    False
+    >>> ('A', 'B') in graph
+    False
+
+Let's add stuff to it:
+
+    >>> nodeA = {'hello': "is it me you're looking for?"}
+    >>> graph['A'] = nodeA
+    >>> graph.edge('A', 'B', foo='bar')
+    >>> 'A' in graph
+    True
