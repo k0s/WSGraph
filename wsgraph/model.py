@@ -13,7 +13,7 @@ class Graph(object):
     """
 
     @abstractmethod
-    def node(self, name, **values):
+    def node(self, name, value=None):
         """
         get or set a node
 
@@ -29,7 +29,7 @@ class Graph(object):
         """returns a list of all nodes"""
 
     @abstractmethod
-    def edge(self, node1, node2, **values):
+    def edge(self, node1, node2, value=None):
         """
         get or set edge from node1 to node2
         """
@@ -92,10 +92,10 @@ class MemoryCache(Graph):
         self._edges = {}
         self._nodes = {}
 
-    def node(self, name, **values):
-        if values:
+    def node(self, name, value=None):
+        if value is not None:
             # setter
-            self._nodes[name] = deepcopy(values)
+            self._nodes[name] = deepcopy(value)
         else:
             # getter
             # TODO: deepcopy
@@ -104,10 +104,12 @@ class MemoryCache(Graph):
     def nodes(self):
         return self._nodes.keys()
 
-    def edge(self, node1, node2, **values):
-        if values:
+    def edge(self, node1, node2, value=None):
+        if value is not None:
             # setter
-            self._edges[(node1, node2)] = deepcopy(values)
+            self._edges[(node1, node2)] = deepcopy(value)
+            for node in node1, node2:
+                self._nodes.setdefault(node, {})
         else:
             # getter
             # TODO: deepcopy

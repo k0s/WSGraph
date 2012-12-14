@@ -34,6 +34,6 @@ Let's add stuff to it:
 
     >>> nodeA = {'hello': "is it me you're looking for?"}
     >>> graph['A'] = nodeA
-    >>> graph.edge('A', 'B', foo='bar')
+    >>> graph.edge('A', 'B', dict(foo='bar'))
     >>> 'A' in graph
     True
