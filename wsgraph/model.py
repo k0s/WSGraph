@@ -99,7 +99,7 @@ class MemoryCache(Graph):
         else:
             # getter
             # TODO: deepcopy
-            return self._nodes.get(name, None)
+            return deepcopy(self._nodes.get(name, None))
 
     def nodes(self):
         return self._nodes.keys()
@@ -113,7 +113,7 @@ class MemoryCache(Graph):
         else:
             # getter
             # TODO: deepcopy
-            return self._edges.get((node1, node2), None)
+            return deepcopy(self._edges.get((node1, node2), None))
 
     def edges(self):
         return self._edges.keys()

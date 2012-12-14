@@ -37,3 +37,10 @@ Let's add stuff to it:
     >>> graph.edge('A', 'B', dict(foo='bar'))
     >>> 'A' in graph
     True
+    >>> ['A', 'B'] in graph
+    True
+    >>> graph[('A', 'C')] =  {'why': "this will add 'C' to the graph"}
+    >>> 'C' in graph
+    True
+    >>> graph['C']
+    {}
