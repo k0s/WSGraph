@@ -19,9 +19,6 @@ def run_tests(raise_on_error=False, report_first=False):
     directory = os.path.dirname(os.path.abspath(__file__))
     extraglobs = {'here': directory}
     doctest_args = dict(extraglobs=extraglobs, raise_on_error=raise_on_error)
-    doctest_args['optionsflags'] = doctest.ELLIPSIS
-    if report_first:
-        doctest_args['optionflags'] |= doctest.REPORT_ONLY_FIRST_FAILURE
 
     # gather tests
     tests =  [test for test in os.listdir(directory)

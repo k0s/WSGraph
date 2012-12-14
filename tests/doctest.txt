@@ -3,5 +3,5 @@ Test WSGraph
 
 The obligatory imports:
 
-    >>> import wsgraph.model import MemoryCache
+    >>> from wsgraph.model import MemoryCache
 
