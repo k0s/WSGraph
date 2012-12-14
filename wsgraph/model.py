@@ -66,6 +66,13 @@ class Graph(object):
         else:
             return self.edge(*key)
 
+    def __setitem__(self, key, value):
+        if isinstance(key, basestring) or (not isiterable(key)):
+            self.node(key, value)
+        else:
+            key1, key2 = key
+            self.edge(key1, key2, value)
+
     def __contains__(self, key):
         """
         if key is ..., returns if that node is in the graph
