@@ -48,3 +48,17 @@ Let's add stuff to it:
     {}
     >>> sorted(graph.nodes())
     ['A', 'B', 'C']
+
+Once you set the value of a node or edge, modifying their data
+structure will not affect the graph results:
+
+    >>> values = {'a': 'b', 'c': 'easy as 1..2..3..'}
+    >>> graph['C'] = values
+    >>> graph.node('C') == values
+    True
+    >>> values['c'] = 'modifying the values'
+    >>> values['d'] = 'adding a new key'
+    >>> graph['C']['c']
+    'easy as 1..2..3..'
+    >>> 'd' in graph['C']
+    False
