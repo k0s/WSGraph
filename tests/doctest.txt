@@ -37,6 +37,8 @@ Let's add stuff to it:
     >>> graph.edge('A', 'B', dict(foo='bar'))
     >>> 'A' in graph
     True
+    >>> graph['A'] == nodeA
+    True
     >>> ['A', 'B'] in graph
     True
     >>> graph[('A', 'C')] =  {'why': "this will add 'C' to the graph"}
@@ -44,3 +46,5 @@ Let's add stuff to it:
     True
     >>> graph['C']
     {}
+    >>> sorted(graph.nodes())
+    ['A', 'B', 'C']
