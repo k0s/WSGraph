@@ -85,12 +85,18 @@ class Graph(object):
             return tuple(key) in self.edges()
 
 
+class DirectedGraph(Graph):
+    """mix-in class for directed graphs"""
+    # TODO: is this possible without super or other black magicks?
+
+
 class MemoryCache(Graph):
     """volatile in-memory representation of a graph"""
 
-    def __init__(self):
+    def __init__(self, node_type=dict):
         self._edges = {}
         self._nodes = {}
+        self.node_type = node_type
 
     def node(self, name, value=None):
         if value is not None:
@@ -109,7 +115,7 @@ class MemoryCache(Graph):
             # setter
             self._edges[(node1, node2)] = deepcopy(value)
             for node in node1, node2:
-                self._nodes.setdefault(node, {})
+                self._nodes.setdefault(node, self.node_type())
         else:
             # getter
             # TODO: deepcopy
@@ -117,6 +123,7 @@ class MemoryCache(Graph):
 
     def edges(self):
         return self._edges.keys()
+
 
 class FileCache(MemoryCache):
     """on-disk JSON file cache"""
