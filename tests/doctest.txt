@@ -62,3 +62,11 @@ structure will not affect the graph results:
     'easy as 1..2..3..'
     >>> 'd' in graph['C']
     False
+
+Delete an edge:
+
+    >>> graph = MemoryCache()
+    >>> graph[('a', 'b')] = {'key': 'value'}
+    >>> graph.edges()
+    [('a', 'b')]
+

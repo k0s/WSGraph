@@ -38,6 +38,13 @@ class Graph(object):
     def edges(self):
         """returns a list of all edges"""
 
+    @abstractmethod
+    def delete(self, node1, node2=None):
+        """
+        delete a node or edge if node2 is given
+        If a node is deleted, all edges to it should be deleted
+        """
+
     def __call__(self):
         """
         returns JSGN format of graph:
@@ -72,6 +79,13 @@ class Graph(object):
         else:
             key1, key2 = key
             self.edge(key1, key2, value)
+
+    def __delitem__(self, key):
+        if isinstance(key, basestring) or (not isiterable(key)):
+            self.delete(key)
+        else:
+            key1, key2 = key
+            self.delete(key1, key2)
 
     def __contains__(self, key):
         """
