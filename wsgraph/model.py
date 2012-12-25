@@ -104,8 +104,10 @@ class DirectedGraph(Graph):
     # TODO: is this possible without super or other black magicks?
 
 
-class MemoryCache(Graph):
+class MemoryCache(Graph): # TODO -> MemoryCacheGraph
     """volatile in-memory representation of a graph"""
+
+    # TODO: a subclass that pegs the type(s?) to something specific
 
     def __init__(self, node_type=dict):
         self._edges = {}
@@ -137,6 +139,17 @@ class MemoryCache(Graph):
 
     def edges(self):
         return self._edges.keys()
+
+    def delete(self, node1, node2=None):
+        if node2 is not None:
+            # delete an edge
+            key = node1, node2
+            del self._edges[key]
+            return
+
+        # delete a node
+        # TODO: if a node is deleted, all edges to it should be deleted
+        del self._nodes[node1]
 
 
 class FileCache(MemoryCache):
