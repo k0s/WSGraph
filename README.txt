@@ -125,15 +125,20 @@ https://groups.google.com/forum/?hl=en#!topic/mozilla-labs-pancake/TbRFpxvic6M
 http://play.fxhome.mozillalabs.com:4322/lattice/oyiptong@mozilla.com/graph/vis.html
 
 
+= Graph exchange formats =
 
-Graph exchange formats:
+[Planned] WSGraph should be able to import and export any of the
+standard graph formats
 
+* JSGN (native)
 * http://en.wikipedia.org/wiki/Graph_Modelling_Language
 * http://en.wikipedia.org/wiki/GraphML
 * http://en.wikipedia.org/wiki/Trivial_Graph_Format
 * http://www.gupro.de/GXL/ , http://en.wikipedia.org/wiki/GXL
 * http://en.wikipedia.org/wiki/Dot_language (Graphviz)
 
+
+= Resources =
 
 Python packages related to graphs:
 
@@ -145,10 +150,11 @@ External libraries and tools
 
 * Graphviz
 * tulip: http://tulip.labri.fr/TulipDrupal/
+* GUESS: http://graphexploration.cond.org/
+* Java Universal Network/Graph Framework : http://jung.sourceforge.net/
 
---
+See also http://k0s.org/links/?q=graph
 
-* see also http://k0s.org/links/?q=graph
 
 Parallel Efforts
 ----------------
