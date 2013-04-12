@@ -146,6 +146,10 @@ Python packages related to graphs:
   https://pypi.python.org/pypi/graph-tool ,
   http://projects.skewed.de/graph-tool/
 
+Javascript:
+
+* http://arborjs.org/
+
 
 External libraries and tools
 
