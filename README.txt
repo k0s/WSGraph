@@ -143,7 +143,8 @@ standard graph formats
 Python packages related to graphs:
 
 * graph-tool: http://en.wikipedia.org/wiki/Graph-tool ,
-  https://pypi.python.org/pypi/graph-tool
+  https://pypi.python.org/pypi/graph-tool ,
+  http://projects.skewed.de/graph-tool/
 
 
 External libraries and tools
@@ -152,9 +153,13 @@ External libraries and tools
 * tulip: http://tulip.labri.fr/TulipDrupal/
 * GUESS: http://graphexploration.cond.org/
 * Java Universal Network/Graph Framework : http://jung.sourceforge.net/
+* graphthing http://graph.seul.org/
+* igraph http://igraph.sourceforge.net/
 
 See also http://k0s.org/links/?q=graph
 
+(And what is
+https://github.com/tinkerpop/blueprints/wiki/GraphML-Reader-and-Writer-Library ?)
 
 Parallel Efforts
 ----------------
