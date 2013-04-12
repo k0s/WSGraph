@@ -171,6 +171,12 @@ Parallel Efforts
 * http://k0s.org/hg/IntentMadeManifest/
 
 
+TODO
+----
+
+* a tool to take graphml embedded in a webpage (or other suitable
+  format) and generate a graph in the chosen form (e.g. <img
+  src="_generated_graph.png"/> or whatevr we can hammer into HTML
 
 ----
 
