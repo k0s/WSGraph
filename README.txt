@@ -64,8 +64,14 @@ Higher Dimensionality
 Links
 -----
 
+Javascript:
 * http://www.graphdracula.net/
 * http://thejit.org/
+
+Graph DBs:
+* https://pypi.python.org/pypi/ajgu : Graphe database with several
+backends architecture in mind
+
 
 Ideas
 -----
