@@ -165,6 +165,7 @@ External libraries and tools
 * Java Universal Network/Graph Framework : http://jung.sourceforge.net/
 * graphthing http://graph.seul.org/
 * igraph http://igraph.sourceforge.net/
+* blockdiag: imple diagram images generator; http://blockdiag.com/
 
 See also http://k0s.org/links/?q=graph
 
