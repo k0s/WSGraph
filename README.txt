@@ -166,6 +166,7 @@ Other external libraries and tools:
 * graphthing http://graph.seul.org/
 * igraph http://igraph.sourceforge.net/
 * blockdiag: imple diagram images generator; http://blockdiag.com/
+* graphthing: http://graph.seul.org/
 
 Let's not forget
 * ganv: Ganv is an interactive Gtk canvas widget for graph-based
@@ -173,7 +174,7 @@ Let's not forget
   http://dev.drobilla.net/browser/trunk/ganv (though see also
   http://packages.ubuntu.com/source/quantal/libs/ganv and
   http://harryhaaren.blogspot.com/2012/12/getting-to-grips-with-flowcanvas.html
-  ) 
+  )
 
 
 See also http://k0s.org/links/?q=graph
