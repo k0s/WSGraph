@@ -65,6 +65,9 @@ Links
 -----
 
 Javascript:
+* http://www.jgraph.com/mxgraph.html
+  Interactive JavaScript HTML 5 Diagramming Library;
+  demo at https://www.draw.io/
 * http://www.graphdracula.net/
 * http://thejit.org/
 
