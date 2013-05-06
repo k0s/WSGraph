@@ -51,7 +51,7 @@ def main(args=sys.argv[1:]):
     results = run_tests(**options.__dict__)
     if sum([i.failed for i in results.values()]):
         sys.exit(1) # error
-                
+
 
 if __name__ == '__main__':
     main()
