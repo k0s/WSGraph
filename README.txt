@@ -70,6 +70,11 @@ Javascript:
   demo at https://www.draw.io/
 * http://www.graphdracula.net/
 * http://thejit.org/
+* d3: http://d3js.org/
+  * http://maxdemarzi.com/2012/02/13/visualizing-a-network-with-cypher/
+  * https://github.com/ignacioola/insights
+  * http://blog.nextgenetics.net/?e=7
+
 
 Graph DBs:
 * https://pypi.python.org/pypi/ajgu : Graphe database with several
