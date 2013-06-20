@@ -162,6 +162,8 @@ Python packages related to graphs:
 
 Javascript:
 
+* http://sigmajs.org/
+* graphdracula
 * http://arborjs.org/
 
 
@@ -175,6 +177,7 @@ Other external libraries and tools:
 * igraph http://igraph.sourceforge.net/
 * blockdiag: imple diagram images generator; http://blockdiag.com/
 * graphthing: http://graph.seul.org/
+* gephi: http://gephi.org/ ; the open source graph visualizer
 
 Let's not forget
 * ganv: Ganv is an interactive Gtk canvas widget for graph-based
