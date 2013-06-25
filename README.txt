@@ -160,6 +160,8 @@ Python packages related to graphs:
   https://pypi.python.org/pypi/graph-tool ,
   http://projects.skewed.de/graph-tool/
 
+* http://igraph.sourceforge.net/
+
 Javascript:
 
 * http://sigmajs.org/
