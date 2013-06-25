@@ -162,6 +162,8 @@ Python packages related to graphs:
 
 * http://igraph.sourceforge.net/
 
+* http://networkx.github.io/
+
 Javascript:
 
 * http://sigmajs.org/
