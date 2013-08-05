@@ -77,8 +77,10 @@ Javascript:
 
 
 Graph DBs:
-* https://pypi.python.org/pypi/ajgu : Graphe database with several
-backends architecture in mind
+* https://pypi.python.org/pypi/ajgu : Graph database with several
+  backends architecture in mind
+* https://bitbucket.org/lcrees/graphalchemy : graphalchemy is a
+  generic object to graph mapper for graph databases.
 
 
 Ideas
