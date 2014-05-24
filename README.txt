@@ -75,6 +75,11 @@ Javascript:
   * https://github.com/ignacioola/insights
   * http://blog.nextgenetics.net/?e=7
 
+Python:
+* http://graph-tool.skewed.de/ :
+  Graph-tool is an efficient Python module for manipulation and
+  statistical analysis of graphs (a.k.a. networks). 
+* http://igraph.org/python
 
 Graph DBs:
 * https://pypi.python.org/pypi/ajgu : Graph database with several
@@ -82,6 +87,9 @@ Graph DBs:
 * https://bitbucket.org/lcrees/graphalchemy : graphalchemy is a
   generic object to graph mapper for graph databases.
 
+Applications:
+* http://www.freebsd.org/cgi/man.cgi?query=netgraph&sektion=4 :
+  netgraph -- graph based kernel networking subsystem
 
 Ideas
 -----
