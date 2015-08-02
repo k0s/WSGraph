@@ -70,6 +70,8 @@ Javascript:
   demo at https://www.draw.io/
 * http://www.graphdracula.net/
 * http://thejit.org/
+* http://marvl.infotech.monash.edu/webcola/ : cola.js
+  Constraint-Based Layout in the Browser
 * d3: http://d3js.org/
   * http://maxdemarzi.com/2012/02/13/visualizing-a-network-with-cypher/
   * https://github.com/ignacioola/insights
@@ -78,7 +80,7 @@ Javascript:
 Python:
 * http://graph-tool.skewed.de/ :
   Graph-tool is an efficient Python module for manipulation and
-  statistical analysis of graphs (a.k.a. networks). 
+  statistical analysis of graphs (a.k.a. networks).
 * http://igraph.org/python
 
 Graph DBs:
